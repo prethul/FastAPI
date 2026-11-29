@@ -31,16 +31,25 @@ def view_students(student_id: str = Path(..., description = "student_id of a stu
     
 
 @app.get("/sort")
-def view_sort_student(sorted_by : str = Query(..., description = "Sort on the basis of class,age,roll,marks,")):
+def view_sort_student(sorted_by : str = Query(..., description = "Sort on the basis of class,age,roll,marks,"),order : str = Query('asc', description = "Choose the order")):
     valid_fields = ["name","age", "class","roll","Math marks","English marks","Science marks"]
+    
     if sorted_by not in valid_fields:
         raise HTTPException(status_code =404,detail =f"Invalid field.. select from{valid_fields}")
+    
+    if order not in ['asc','desc']:
+        raise HTTPException(status_code = 404,detail ="Put the right order")
         
     data = load_file()
     
-    sorted_data = list(data.values())
-    sorted_data.sort(key = lambda x : x[sorted_by])
-    
-    return sorted_data
+    if order == 'asc':
+        sorted_data = list(data.values())
+        sorted_data.sort(key = lambda x : x[sorted_by])
+        return sorted_data
+    else:
+        sorted_data = list(data.values())
+        sorted_data.sort(key = lambda x : x[sorted_by],reverse=True)
+        return sorted_data
+        
         
     
