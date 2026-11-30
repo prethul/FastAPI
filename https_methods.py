@@ -1,4 +1,4 @@
-from fastapi import FastAPI,Path,HTTPException,Query 
+from fastapi import FastAPI,Path,HTTPException,Query, Body
 import json
 
 app = FastAPI()
@@ -7,6 +7,11 @@ def load_file():
     with open('students.json','r') as data:
         data = json.load(data)
     return data    
+        
+def save_file(data):
+    with open('students.json','w') as f:
+        json.dump(data,f)
+             
         
 @app.get("/")
 def hello ():
@@ -52,4 +57,17 @@ def view_sort_student(sorted_by : str = Query(..., description = "Sort on the ba
         return sorted_data
         
         
+# post method
+
+@app.post("/create")
+
+def create_student(student : dict = Body()):
     
+    data = load_file()    
+    student_id = student ['id']
+    data[student_id] = student 
+    del data[student_id]["id"]
+    
+    save_file(data)
+    
+    return "Successfully created student"
