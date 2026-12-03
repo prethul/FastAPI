@@ -1,7 +1,20 @@
 from fastapi import FastAPI,Path,HTTPException,Query, Body
 import json
-
+from pydantic import BaseModel,Field
+from typing import Annotated
+from fastapi.responses import JSONResponse
 app = FastAPI()
+
+class Student(BaseModel):
+    id : Annotated[str,Field(...,description ="Student_id of a student",example ="S001")]
+    name:str
+    age: Annotated[int ,Field(...,gt = 0,lt =50, description ="Student_id of a student",example ="S001")]
+    student_class : Annotated[int ,Field(...,gt = 0,lt =13, description ="Student_id of a student",example ="S001")]
+    roll : Annotated[int ,Field(...,gt = 0,lt =101)]
+    Math_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
+    English_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
+    Science_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
+    phone: str
 
 def load_file():
     with open('students.json','r') as data:
@@ -37,7 +50,7 @@ def view_students(student_id: str = Path(..., description = "student_id of a stu
 
 @app.get("/sort")
 def view_sort_student(sorted_by : str = Query(..., description = "Sort on the basis of class,age,roll,marks,"),order : str = Query('asc', description = "Choose the order")):
-    valid_fields = ["name","age", "class","roll","Math marks","English marks","Science marks"]
+    valid_fields = ["name","age", "student_class","roll","Math marks","English marks","Science marks"]
     
     if sorted_by not in valid_fields:
         raise HTTPException(status_code =404,detail =f"Invalid field.. select from{valid_fields}")
@@ -58,7 +71,6 @@ def view_sort_student(sorted_by : str = Query(..., description = "Sort on the ba
         
         
 # post method
-
 @app.post("/create")
 
 def create_student(student : dict = Body()):
@@ -71,3 +83,4 @@ def create_student(student : dict = Body()):
     save_file(data)
     
     return "Successfully created student"
+
