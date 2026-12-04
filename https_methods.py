@@ -14,7 +14,7 @@ class Student(BaseModel):
     Math_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
     English_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
     Science_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
-    phone: str
+    phone: Annotated[str,Field(...,,example =019384746374)]
 
 def load_file():
     with open('students.json','r') as data:
