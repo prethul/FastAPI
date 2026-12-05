@@ -14,7 +14,7 @@ class Student(BaseModel):
     Math_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
     English_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
     Science_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
-    phone: Annotated[str,Field(...,,example =019384746374)]
+    phone: Annotated[str,Field(...,example ="019384746374")]
 
 def load_file():
     with open('students.json','r') as data:
@@ -73,11 +73,11 @@ def view_sort_student(sorted_by : str = Query(..., description = "Sort on the ba
 # post method
 @app.post("/create")
 
-def create_student(student : dict = Body()):
+def create_student(student : Student):
     
     data = load_file()    
-    student_id = student ['id']
-    data[student_id] = student 
+    student_id = student.id
+    data[student_id] = student.model_dump() 
     del data[student_id]["id"]
     
     save_file(data)
