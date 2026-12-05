@@ -76,11 +76,13 @@ def view_sort_student(sorted_by : str = Query(..., description = "Sort on the ba
 def create_student(student : Student):
     
     data = load_file()    
-    student_id = student.id
-    data[student_id] = student.model_dump() 
-    del data[student_id]["id"]
+    
+    if student.id in data:
+        raise HTTPException(status_code = 400,detail ="Duplicate student id")
+    
+    data[student.id] = student.model_dump(exclude =["id"]) 
     
     save_file(data)
     
-    return "Successfully created student"
+    return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
 
