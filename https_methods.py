@@ -7,7 +7,7 @@ app = FastAPI()
 
 class Student(BaseModel):
     id : Annotated[str,Field(...,description ="Student_id of a student",example ="S001")]
-    name:str
+    name:Annotated[str,Field(...,description = "Student name")]
     age: Annotated[int ,Field(...,gt = 0,lt =50, description ="Student_id of a student",example ="S001")]
     student_class : Annotated[int ,Field(...,gt = 0,lt =13, description ="Student_id of a student",example ="S001")]
     roll : Annotated[int ,Field(...,gt = 0,lt =101)]
