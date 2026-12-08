@@ -87,7 +87,7 @@ def create_student(student : Student):
     return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
 
 
-@app.post("/create")
+@app.put("/edit")
 
 def create_student(student : Student):
     
