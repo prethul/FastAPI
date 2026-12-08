@@ -86,3 +86,18 @@ def create_student(student : Student):
     
     return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
 
+
+@app.post("/create")
+
+def create_student(student : Student):
+    
+    data = load_file()    
+    
+    if student.id in data:
+        raise HTTPException(status_code = 400,detail ="Duplicate student id")
+    
+    data[student.id] = student.model_dump(exclude =["id"]) 
+    
+    save_file(data)
+    
+    return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
