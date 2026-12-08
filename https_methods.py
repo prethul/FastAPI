@@ -112,3 +112,20 @@ def update_student(student_id : str ,student : StudentUpdate):
     save_file(data)
     
     return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
+
+
+
+@app.delete("/edit/{student_id}")
+
+def update_student(student_id : str ,student : StudentUpdate):
+    
+    data = load_file()    
+    
+    if student.id not in data:
+        raise HTTPException(status_code = 404,detail ="Student not exist")
+    
+    data[student.id].update(student.model_dump(exclude_unset = True)) 
+    
+    save_file(data)
+    
+    return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
