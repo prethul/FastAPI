@@ -100,14 +100,14 @@ def create_student(student : Student):
 
 @app.put("/edit/{student_id}")
 
-def update_student(student_id : str ,student : Student):
+def update_student(student_id : str ,student : StudentUpdate):
     
     data = load_file()    
     
-    if student.id in data:
-        raise HTTPException(status_code = 400,detail ="Duplicate student id")
+    if student.id not in data:
+        raise HTTPException(status_code = 404,detail ="Student not exist")
     
-    data[student.id] = student.model_dump(exclude =["id"]) 
+    data[student.id].update(student.model_dump(exclude_unset = True)) 
     
     save_file(data)
     
