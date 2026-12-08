@@ -1,7 +1,7 @@
 from fastapi import FastAPI,Path,HTTPException,Query, Body
 import json
 from pydantic import BaseModel,Field
-from typing import Annotated
+from typing import Annotated,Optional
 from fastapi.responses import JSONResponse
 app = FastAPI()
 
@@ -15,6 +15,18 @@ class Student(BaseModel):
     English_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
     Science_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
     phone: Annotated[str,Field(...,example ="019384746374")]
+    
+class StudentUpdate(BaseModel):
+    id : Annotated[str,Field(...,description ="Student_id of a student",example ="S001")]
+    name:Annotated[str,Field(...,description = "Student name")]
+    age: Annotated[int ,Field(...,gt = 0,lt =50, description ="Student_id of a student",example ="S001")]
+    student_class : Annotated[int ,Field(...,gt = 0,lt =13, description ="Student_id of a student",example ="S001")]
+    roll : Annotated[int ,Field(...,gt = 0,lt =101)]
+    Math_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
+    English_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
+    Science_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
+    phone: Annotated[str,Field(...,example ="019384746374")]    
+    
 
 def load_file():
     with open('students.json','r') as data:
