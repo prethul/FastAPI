@@ -87,9 +87,9 @@ def create_student(student : Student):
     return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
 
 
-@app.put("/edit")
+@app.put("/edit/{student_id}")
 
-def create_student(student : Student):
+def update_student(student : Student):
     
     data = load_file()    
     
