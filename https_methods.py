@@ -89,7 +89,7 @@ def create_student(student : Student):
 
 @app.put("/edit/{student_id}")
 
-def update_student(student : Student):
+def update_student(student_id : str ,student : Student):
     
     data = load_file()    
     
