@@ -115,17 +115,17 @@ def update_student(student_id : str ,student : StudentUpdate):
 
 
 
-@app.delete("/edit/{student_id}")
+@app.delete("/delete/{student_id}")
 
-def update_student(student_id : str ,student : StudentUpdate):
+def delete_student(student_id : str ,student : StudentUpdate):
     
     data = load_file()    
     
     if student.id not in data:
         raise HTTPException(status_code = 404,detail ="Student not exist")
     
-    data[student.id].update(student.model_dump(exclude_unset = True)) 
+    del data[student_id]
     
     save_file(data)
     
-    return JSONResponse(status_code = 201, content = {'message' : 'student created successfully'})
+    return JSONResponse(status_code = 201, content = {'message' : 'student deleted successfully'})
