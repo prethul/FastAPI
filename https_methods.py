@@ -20,11 +20,11 @@ class StudentUpdate(BaseModel):
     id : Annotated[Optional[str],Field(default = None)]
     name:Annotated[Optional[str],Field(default = None)]
     age: Annotated[Optional[str],Field(default = None)]
-    student_class : Annotated[Optional[str],Field(default = None)]
-    roll : Annotated[Optional[str],Field(default = None)]
-    Math_marks: Annotated[Optional[str],Field(default = None)]
-    English_marks: Annotated[Optional[str],Field(default = None)]
-    Science_marks: Annotated[Optional[str],Field(default = None)]
+    student_class : Annotated[Optional[int],Field(default = None)]
+    roll : Annotated[Optional[int],Field(default = None)]
+    Math_marks: Annotated[Optional[int],Field(default = None)]
+    English_marks: Annotated[Optional[int],Field(default = None)]
+    Science_marks: Annotated[Optional[int],Field(default = None)]
     phone: Annotated[Optional[str],Field(default = None)]   
     
 
