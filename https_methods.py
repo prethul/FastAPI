@@ -17,15 +17,15 @@ class Student(BaseModel):
     phone: Annotated[str,Field(...,example ="019384746374")]
     
 class StudentUpdate(BaseModel):
-    id : Annotated[str,Field(...,description ="Student_id of a student",example ="S001")]
-    name:Annotated[str,Field(...,description = "Student name")]
-    age: Annotated[int ,Field(...,gt = 0,lt =50, description ="Student_id of a student",example ="S001")]
-    student_class : Annotated[int ,Field(...,gt = 0,lt =13, description ="Student_id of a student",example ="S001")]
-    roll : Annotated[int ,Field(...,gt = 0,lt =101)]
-    Math_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
-    English_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
-    Science_marks: Annotated[int ,Field(...,gt = 0,lt =101)]
-    phone: Annotated[str,Field(...,example ="019384746374")]    
+    id : Annotated[Optional[str],Field(default = None)]
+    name:Annotated[Optional[str],Field(default = None)]
+    age: Annotated[Optional[str],Field(default = None)]
+    student_class : Annotated[Optional[str],Field(default = None)]
+    roll : Annotated[Optional[str],Field(default = None)]
+    Math_marks: Annotated[Optional[str],Field(default = None)]
+    English_marks: Annotated[Optional[str],Field(default = None)]
+    Science_marks: Annotated[Optional[str],Field(default = None)]
+    phone: Annotated[Optional[str],Field(default = None)]   
     
 
 def load_file():
