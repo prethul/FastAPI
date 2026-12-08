@@ -17,7 +17,6 @@ class Student(BaseModel):
     phone: Annotated[str,Field(...,example ="019384746374")]
     
 class StudentUpdate(BaseModel):
-    id : Annotated[Optional[str],Field(default = None)]
     name:Annotated[Optional[str],Field(default = None)]
     age: Annotated[Optional[str],Field(default = None)]
     student_class : Annotated[Optional[int],Field(default = None)]
