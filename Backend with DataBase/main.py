@@ -23,6 +23,10 @@ db_dependency = Annotated[Session,Depends(get_db)]
 @app.get("/")
 def read_todos(db : db_dependency):
       return db.query(Todos).all()
+  
+@app.get("/view/{todo_id}")
+def read_specific_todos(db: db_dependency, todo_id : int):
+    specific_todo =  db.query(Todos).filter(Todos.id == todo_id).first()
     
     
     
