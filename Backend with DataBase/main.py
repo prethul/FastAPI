@@ -18,9 +18,11 @@ def get_db():
         
     finally: db.close ()
     
+db_dependency = Annotated[Session,Depends(get_db)]    
+    
 @app.get("/")
-def read_todos(db : Annotated[Session,Depends(get_db)]):
-       db.query(Todos).all()
+def read_todos(db : db_dependency):
+      return db.query(Todos).all()
     
     
     
