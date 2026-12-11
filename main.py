@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 from fastapi import FastAPI , Depends, HTTPException 
 from sqlalchemy.orm import Session
 import models 
@@ -42,5 +42,11 @@ def read_specific_todos(db: db_dependency, todo_id : int):
     else :
         raise HTTPException(status_code = 404, detail= "Todo not found")
     
-    
-    
+#post method creation 
+
+@app.post("/create")
+def create_todos(db : db_dependency, new_todo = Todo):
+    todo_model = Todos(**new_todo.model_dump())
+    db.add(todo_model)
+    db.commit()
+        
