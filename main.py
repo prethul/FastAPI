@@ -12,8 +12,8 @@ app = FastAPI()
 class Todo(BaseModel):
     id : int
     title : str
-    description : str
-    priority : int
+    description : str = Field(max_length = 100)
+    priority : int = Field(gt = 0, lt = 6)
     completed : bool
 
 models.Base.metadata.create_all(bind = engine)
@@ -44,19 +44,3 @@ def read_specific_todos(db: db_dependency, todo_id : int):
     
     
     
-=======
-from fastapi import FastAPI
-
-app = FastAPI()
-
-@app.get("/")
-
-def hello():
-    return "Hello world"
-
-
-@app.get("/about")
-
-def about():
-    return "I learning fastapi"
->>>>>>> d4d6d21d0e7fc9bf0998258d1d95311299247096
