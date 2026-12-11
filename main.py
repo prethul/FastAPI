@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from fastapi import FastAPI , Depends, HTTPException 
 from sqlalchemy.orm import Session
 import models 
@@ -43,3 +44,19 @@ def read_specific_todos(db: db_dependency, todo_id : int):
     
     
     
+=======
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+
+def hello():
+    return "Hello world"
+
+
+@app.get("/about")
+
+def about():
+    return "I learning fastapi"
+>>>>>>> d4d6d21d0e7fc9bf0998258d1d95311299247096
