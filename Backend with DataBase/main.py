@@ -18,10 +18,10 @@ class Todo(BaseModel):
     completed : bool
     
 class TodoUpdate(BaseModel):
-    id : Optional[int]
-    title : Optional[str]
-    description : Optional[str] = Field(max_length = 100)
-    priority : Optional[int] = Field(gt = 0, lt = 6)
+   
+    title : Optional[str] = Field(default = None)
+    description : Optional[str] = Field(default = None,max_length = 100)
+    priority : Optional[int] = Field(default = None,gt = 0, lt = 6)
     completed : Optional[bool]    
 
 models.Base.metadata.create_all(bind = engine)
@@ -61,9 +61,17 @@ def create_todos(db : db_dependency, new_todo = Todo):
 
 
 @app.get("/view/{todo_id}")
-def read_specific_todos(db: db_dependency, todo_id : int):
+def read_specific_todos(db: db_dependency, todo_id : int,update_todo : TodoUpdate):
     todo =  db.query(Todos).filter(Todos.id == todo_id).first()
     
     if todo is not None:
         raise HTTPException(status_code = 404, detail= "Todo not found")
+    
+    update_data = update_todo.model_dump(exlcude_unset = True)
+    
+    for key,value in update_data.items():
+        setattr(todo,key,value)
+        
+    db.commit()    
+    return JSONRespone(status_code = 200, content = {'message' : 'ToDo updated successfully'})    
             
