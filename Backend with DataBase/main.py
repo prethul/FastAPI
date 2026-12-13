@@ -59,8 +59,8 @@ def create_todos(db : db_dependency, new_todo = Todo):
     
     return JSONRespone(status_code = 201, content = {'message' : 'ToDo list create successfully'})
 
-
-@app.get("/view/{todo_id}")
+# put request
+@app.put("/view/{todo_id}")
 def read_specific_todos(db: db_dependency, todo_id : int,update_todo : TodoUpdate):
     todo =  db.query(Todos).filter(Todos.id == todo_id).first()
     
@@ -75,3 +75,17 @@ def read_specific_todos(db: db_dependency, todo_id : int,update_todo : TodoUpdat
     db.commit()    
     return JSONRespone(status_code = 200, content = {'message' : 'ToDo updated successfully'})    
             
+# Delete Request
+
+@app.delete("/delete/{todo_id}")
+def read_specific_todos(db: db_dependency, todo_id : int):
+    todo =  db.query(Todos).filter(Todos.id == todo_id).first()
+    
+    if todo is not None:
+        raise HTTPException(status_code = 404, detail= "Todo not found")
+    
+    db.query(Todos).filter(Todos.id == todo_id).delete()
+        
+    db.commit()    
+    return JSONRespone(status_code = 200, content = {'message' : 'ToDo updated successfully'})    
+                        
