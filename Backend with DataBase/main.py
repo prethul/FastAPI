@@ -87,5 +87,5 @@ def read_specific_todos(db: db_dependency, todo_id : int):
     db.query(Todos).filter(Todos.id == todo_id).delete()
         
     db.commit()    
-    return JSONRespone(status_code = 200, content = {'message' : 'ToDo updated successfully'})    
+    return JSONRespone(status_code = 200, content = {'message' : 'ToDo deleted successfully'})    
                         
