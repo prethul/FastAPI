@@ -8,6 +8,8 @@ from database import engine,SessionLocal
 from pydantic import BaseModel, Field 
 from fastapi.responses import JSONResponse
 from typing import Optional 
+from Router import auth
+
 app = FastAPI()
 
 class Todo(BaseModel):
@@ -25,6 +27,7 @@ class TodoUpdate(BaseModel):
     completed : Optional[bool]    
 
 models.Base.metadata.create_all(bind = engine)
+app.include_router(auth.router)
 
 # Load the Database 
 def get_db():
