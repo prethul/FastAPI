@@ -1,6 +1,7 @@
 from fastapi import FastAPI,APIRouter 
 from pydantic import BaseModel
 from models import Users
+from fastapi.responses import JSONResponse
 router= APIRouter ()
 
 class CreateUsers(BaseModel):
@@ -13,9 +14,17 @@ class CreateUsers(BaseModel):
     role : str
 
 @router.post("/createusers")
-def create_users(db : db_dependency, new_users = CreateUsers):
-    users_model = Users(**new_users.model_dump())
-    db.add(users_model)
-    db.commit()
+def create_users(new_users = CreateUsers):
+    users_model = Users(
+        email = new_users.email,
+        username = new_users.username,
+        fristname = new_users.fristname,
+        lastname = new_users.lastname,
+        hass_password = new_users.hash_password, 
+        is_active = True,
+        role = new_users.role
+    )
+    #db.add(users_model)
+    #db.commit()
     
-    return JSONRespone(status_code = 201, content = {'message' : 'ToDo list create successfully'})
+    return JSONRespone(status_code = 201, content = {'message' : 'Users created successfully'})
