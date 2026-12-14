@@ -2,7 +2,12 @@ from fastapi import FastAPI,APIRouter
 from pydantic import BaseModel
 from models import Users
 from fastapi.responses import JSONResponse
+from passlib.context import CryptContext
+
+
 router= APIRouter ()
+
+bcrypt_context = CryptContext(schemes=['bcrypt'],deprecated = 'auto')
 
 class CreateUsers(BaseModel):
     
@@ -20,7 +25,7 @@ def create_users(new_users = CreateUsers):
         username = new_users.username,
         fristname = new_users.fristname,
         lastname = new_users.lastname,
-        hass_password = new_users.hash_password, 
+        hass_password = bcrypt_context.hash(new_users.hash_password), 
         is_active = True,
         role = new_users.role
     )
