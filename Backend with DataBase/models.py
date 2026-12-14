@@ -1,5 +1,5 @@
 from database import Base
-from sqlalchemy import Column,Integer, String, Boolean
+from sqlalchemy import Column,Integer, String, Boolean, ForeignKey 
 
 class Todos(Base):
     
@@ -10,16 +10,17 @@ class Todos(Base):
     description = Column(String)
     priority = Column(Integer)
     completed = Column(Boolean, default = False)
+    owner_id = Column(Integer, ForeignKey("users.id"))
     
 class Users(Base):
     
     __tablename__ = 'users'
     
-    id = Column(Integer,primary_key = True)
+    id = Column(Integer,primary_key = True,index = True)
     email = Column(String,unique = True)
     username = Column(String,unique = True)
     fristname = Column(Integer)
     lastname = Column(Boolean)
     hash_password = Column(String)
-    is_active = Column(bool,default = True)
+    is_active = Column(Boolean,default = True)
     role = Column(String)    
