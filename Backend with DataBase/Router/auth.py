@@ -7,6 +7,7 @@ from database import SessionLocal
 from typing import Annotated
 from sqlalchemy.orm import Session
 from fastapi import Depends
+from fastapi.security import OAuth2PasswordRequestForm
 
 router= APIRouter ()
 
@@ -47,4 +48,7 @@ def create_users(db : db_dependency,new_users = CreateUsers):
 
 @router.post("/login")
 
-def login_users()
+def login_users(db : db_dependency, from_data : Annotated[OAuth2PasswordRequestForm, Depends()]):
+    
+    
+    return "Hello"
