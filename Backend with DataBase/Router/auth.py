@@ -3,7 +3,10 @@ from pydantic import BaseModel
 from models import Users
 from fastapi.responses import JSONResponse
 from passlib.context import CryptContext
-
+from database import SessionLocal
+from typing import Annotated
+from sqlalchemy.orm import Session
+from fastapi import Depends
 
 router= APIRouter ()
 
@@ -17,6 +20,14 @@ class CreateUsers(BaseModel):
     lastname : str
     hash_password : str
     role : str
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()      
+db_dependency = Annotated[Session, Depends(get_db)]         
 
 @router.post("/createusers")
 def create_users(db : db_dependency,new_users = CreateUsers):
