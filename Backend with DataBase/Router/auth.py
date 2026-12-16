@@ -19,7 +19,7 @@ class CreateUsers(BaseModel):
     role : str
 
 @router.post("/createusers")
-def create_users(new_users = CreateUsers):
+def create_users(db : db_dependency,new_users = CreateUsers):
     users_model = Users(
         email = new_users.email,
         username = new_users.username,
@@ -33,3 +33,7 @@ def create_users(new_users = CreateUsers):
     #db.commit()
     
     return JSONRespone(status_code = 201, content = {'message' : 'Users created successfully'})
+
+@router.post("/login")
+
+def login_users()
