@@ -59,5 +59,11 @@ def create_users(db : db_dependency,new_users = CreateUsers):
 
 def login_users(db : db_dependency, from_data : Annotated[OAuth2PasswordRequestForm, Depends()]):
     
+    user = authenticate_users(from_data.username, from_data.password, db)
     
-    return "Hello"
+    if user ==  True:
+        return "Authenticate User"
+    else:
+        return "Failed Authentication"
+    
+    
