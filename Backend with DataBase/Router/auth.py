@@ -22,6 +22,9 @@ class CreateUsers(BaseModel):
     hash_password : str
     role : str
 
+def authenticate_users(username, password , db):
+    user = db.query(Users).filter(Users.username == username).first()
+
 def get_db():
     db = SessionLocal()
     try:
