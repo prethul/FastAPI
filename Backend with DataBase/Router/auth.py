@@ -27,7 +27,9 @@ def authenticate_users(username, password , db):
     
     if user is None:
         return False 
-    if bcrypt_context.verify
+    if bcrypt_context.verify(password, user.hash_password):
+        return True
+    return False
 
 def get_db():
     db = SessionLocal()
