@@ -24,6 +24,10 @@ class CreateUsers(BaseModel):
 
 def authenticate_users(username, password , db):
     user = db.query(Users).filter(Users.username == username).first()
+    
+    if user is None:
+        return False 
+    if bcrypt_context.verify
 
 def get_db():
     db = SessionLocal()
